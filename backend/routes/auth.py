@@ -8,7 +8,7 @@ from models.user import User, UserCreate, UserLogin, UserResponse
 from utils.auth import hash_password, verify_password, create_access_token, get_current_user_id
 
 # Database connection
-from server import db
+from database import db
 
 router = APIRouter(prefix="/auth", tags=["authentication"])
 

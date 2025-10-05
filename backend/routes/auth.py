@@ -82,7 +82,8 @@ async def login(user_credentials: UserLogin):
         phone=user.get("phone"),
         avatar=user.get("avatar"),
         created_at=user["created_at"],
-        last_login=user.get("last_login")
+        last_login=user.get("last_login"),
+        is_admin=user.get("is_admin", False)
     )
     
     return {

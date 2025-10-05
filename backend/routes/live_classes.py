@@ -5,7 +5,7 @@ from datetime import datetime
 
 from models.live_class import LiveClass
 from utils.auth import get_current_user_id
-from server import db
+from database import db
 
 router = APIRouter(prefix="/live-classes", tags=["live-classes"])
 

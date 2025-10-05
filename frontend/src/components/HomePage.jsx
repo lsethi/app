@@ -8,6 +8,11 @@ import { userStats } from '../data/mock';
 import { api } from '../services/api';
 
 const HomePage = () => {
+  const [examCategories, setExamCategories] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [liveClasses, setLiveClasses] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   const stats = [
     {
       icon: Users,
@@ -34,6 +39,28 @@ const HomePage = () => {
       color: "bg-blue-100 text-blue-600"
     }
   ];
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const [categoriesData, coursesData, liveClassesData] = await Promise.all([
+          api.getExamCategories(),
+          api.getCourses({ limit: 3 }),
+          api.getLiveClasses({ limit: 3 })
+        ]);
+        
+        setExamCategories(categoriesData);
+        setCourses(coursesData);
+        setLiveClasses(liveClassesData);
+      } catch (error) {
+        console.error('Failed to load data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadData();
+  }, []);
 
   return (
     <div className="min-h-screen">

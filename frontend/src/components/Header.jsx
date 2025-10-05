@@ -10,12 +10,13 @@ import {
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
 import { navigationItems } from '../data/mock';
+import { useAuth } from '../contexts/AuthContext';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
-  const isLoggedIn = localStorage.getItem('testbook_user');
+  const { user, logout, isAuthenticated } = useAuth();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -25,7 +26,7 @@ const Header = () => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('testbook_user');
+    logout();
     navigate('/');
   };
 

@@ -53,6 +53,7 @@ class UserResponse(BaseModel):
     avatar: Optional[str] = None
     created_at: datetime
     last_login: Optional[datetime] = None
+    is_admin: bool = False
 
 class UserUpdate(BaseModel):
     full_name: Optional[str] = None

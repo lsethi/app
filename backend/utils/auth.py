@@ -53,3 +53,13 @@ def get_current_user_id(credentials: HTTPAuthorizationCredentials = Depends(secu
     if user_id is None:
         raise HTTPException(status_code=401, detail="Invalid token")
     return user_id
+
+async def get_current_admin_user(current_user_id: str = Depends(get_current_user_id)) -> str:
+    """Get the current admin user ID from the JWT token."""
+    from database import db
+    from bson import ObjectId
+    
+    user = await db.users.find_one({"_id": ObjectId(current_user_id)})
+    if not user or not user.get("is_admin", False):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    return current_user_id

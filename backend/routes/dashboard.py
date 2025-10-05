@@ -3,7 +3,7 @@ from bson import ObjectId
 from datetime import datetime, timedelta
 
 from utils.auth import get_current_user_id
-from server import db
+from database import db
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 

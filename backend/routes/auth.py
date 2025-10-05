@@ -107,7 +107,8 @@ async def get_profile(current_user_id: str = Depends(get_current_user_id)):
             phone=user.get("phone"),
             avatar=user.get("avatar"),
             created_at=user["created_at"],
-            last_login=user.get("last_login")
+            last_login=user.get("last_login"),
+            is_admin=user.get("is_admin", False)
         )
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))

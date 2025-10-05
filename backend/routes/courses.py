@@ -5,7 +5,7 @@ from datetime import datetime
 
 from models.course import Course, ExamCategory, Enrollment
 from utils.auth import get_current_user_id
-from server import db
+from database import db
 
 router = APIRouter(prefix="/courses", tags=["courses"])
 

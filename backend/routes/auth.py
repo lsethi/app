@@ -43,7 +43,8 @@ async def register(user_data: UserCreate):
         full_name=user_dict["full_name"],
         phone=user_dict.get("phone"),
         avatar=user_dict.get("avatar"),
-        created_at=user_dict["created_at"]
+        created_at=user_dict["created_at"],
+        is_admin=user_dict.get("is_admin", False)
     )
     
     return {

@@ -4,7 +4,7 @@ from bson import ObjectId
 
 from models.course import ExamCategory
 from models.test import TestSeries
-from server import db
+from database import db
 
 router = APIRouter(prefix="/exam-categories", tags=["exam-categories"])
 

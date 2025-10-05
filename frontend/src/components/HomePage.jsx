@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 import { Users, Award, BookOpen, Clock, ChevronRight, Play, Star } from 'lucide-react';
-import { examCategories, userStats, courses, liveClasses } from '../data/mock';
+import { userStats } from '../data/mock';
+import { api } from '../services/api';
 
 const HomePage = () => {
   const stats = [
